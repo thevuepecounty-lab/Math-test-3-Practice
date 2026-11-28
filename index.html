@@ -99,7 +99,7 @@ const pediatricTheory=[
 ['What is the maximum subcutaneous dose volume in the slide principles?','0.5 mL',['0.5 millilitre','half a millilitre','0.50 ml']],
 ['What syringe should be used for a calculated volume under 1 mL?','A 1 mL syringe',['1 ml syringe','one millilitre syringe','one mL syringe']],
 ['Why are paediatric volumes under 1 mL measured to the nearest hundredth when required?','To measure the small dose accurately',['to measure the small dose accurately','because paediatric doses are rarely rounded to tenths','to give accurate amounts under 1 ml','to measure hundredths accurately']],
-['What should guide rounding of a medication dose?','Institutional policy',['institution policy','facility policy','institutional rounding policy','follow facility policy']],
+
 ['What volume limit is given for an IM dose in a small infant?','0.5 mL',['0.5 millilitre','half a millilitre','0.50 ml']],
 ['Which route has a maximum dose volume of 0.5 mL in the slide principles?','Subcutaneous',['subcut','subcutaneous injection','subcutaneous route','subcutaneously']],
 ['Are paediatric doses commonly rounded to tenths?','No; they are rarely rounded to tenths',['no rarely rounded to tenths','rarely','no, use hundredths when required']],
@@ -152,7 +152,7 @@ const uploadedContentBank=[{"id":"w9u1","week":9,"kind":"calc","type":"choice","
 uploadedContentBank.forEach(put);
 
 const plan=[{week:9,title:'Reconstitution',count:7,calc:5,theory:2,mc:1,marks:7},{week:10,title:'Intravenous flow rates',count:17,calc:13,theory:4,mc:0,marks:17},{week:11,title:'Paediatric dosages',count:10,calc:8,multiCalc:4,theory:2,mc:1,marks:26}];const totalMarks=plan.reduce((n,p)=>n+p.marks,0);
-const KEY='nursing-math-w9-11-v4';let state,saveOK=true;
+const KEY='nursing-math-w9-11-v5';let state,saveOK=true;
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function choose(){return plan.flatMap(p=>{const special=p.week===9?'w9t1':p.week===11?'w11t4':null;let c;if(p.multiCalc){const multi=shuffle(bank.filter(q=>q.week===p.week&&q.kind==='calc'&&q.parts)).slice(0,p.multiCalc),single=shuffle(bank.filter(q=>q.week===p.week&&q.kind==='calc'&&!q.parts)).slice(0,p.calc-p.multiCalc);c=[...multi,...single]}else c=shuffle(bank.filter(q=>q.week===p.week&&q.kind==='calc')).slice(0,p.calc);const theoryPool=bank.filter(q=>q.week===p.week&&q.kind==='theory'&&q.id!==special),theory=special?[bank.find(q=>q.id===special),...shuffle(theoryPool).slice(0,p.theory-1)]:shuffle(theoryPool).slice(0,p.theory);return shuffle([...c,...theory]).map(q=>({...q,mc:q.id===special}))})}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));saveOK=true}catch(e){saveOK=false}}
